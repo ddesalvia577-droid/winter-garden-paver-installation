@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,6 +20,9 @@ export default function OaklandAreaPage() {
         kicker="34760 · 34787"
         title="Paver installation in Oakland, FL"
         intro="This page is for Oakland, Florida in West Orange County, the small town near Lake Apopka and the West Orange Trail. It is not Oakland Park, which is in Broward County in South Florida."
+        heroImage={siteImages.driveway.src}
+        heroAlt={siteImages.driveway.alt}
+        heroPosition="center 86%"
       >
         <h2>Oakland, Florida, not Oakland Park</h2>
         <p>

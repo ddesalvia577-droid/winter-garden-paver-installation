@@ -57,6 +57,7 @@ export const navLinks = [
   { href: "/services/patio-lanai-pavers", label: "Patios & Lanais" },
   { href: "/services/paver-sealing-repair", label: "Sealing & Repair" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "Service Area" },
   { href: "/contact", label: "Contact" },
 ] as const;

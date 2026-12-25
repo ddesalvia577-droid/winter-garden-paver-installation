@@ -1,6 +1,7 @@
 import { FaqList } from "@/components/FaqList";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const faqs = [
@@ -45,6 +46,9 @@ export default function DrivewayPage() {
         kicker="Driveways"
         title="Driveway paver installation in Winter Garden, FL"
         intro="A paver driveway is usually the largest hardscape project on a West Orange lot. The surface is only as good as the excavation, compacted base, edge restraint, and drainage underneath it."
+        heroImage={siteImages.driveway.src}
+        heroAlt={siteImages.driveway.alt}
+        heroPosition="center 86%"
       >
         <h2>What a Winter Garden driveway estimate should cover</h2>
         <p>

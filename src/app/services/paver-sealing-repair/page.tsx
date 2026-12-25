@@ -1,6 +1,7 @@
 import { FaqList } from "@/components/FaqList";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const faqs = [
@@ -45,6 +46,9 @@ export default function SealingPage() {
         kicker="Maintenance"
         title="Paver sealing, re-sanding, and sunken paver repair in Winter Garden, FL"
         intro="Florida sun fades color, afternoon storms wash joint sand, and a weak base lets a driveway or pool deck settle. Sealing and repair are different jobs, and a good estimate separates them."
+        heroImage={siteImages.sealing.src}
+        heroAlt={siteImages.sealing.alt}
+        heroPosition="center 68%"
       >
         <h2>Cleaning, polymeric sand, and sealing</h2>
         <p>

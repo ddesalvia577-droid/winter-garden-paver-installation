@@ -1,6 +1,7 @@
 import { FaqList } from "@/components/FaqList";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const faqs = [
@@ -45,6 +46,9 @@ export default function PoolDeckPage() {
         kicker="Pool decks"
         title="Pool deck and travertine paver installation in Winter Garden, FL"
         intro="A pool deck has to stay comfortable in full Florida sun, drain afternoon storms, and give wet feet a stable surface. Travertine and slip-resistant concrete pavers are the two materials homeowners compare most often."
+        heroImage={siteImages.poolDeck.src}
+        heroAlt={siteImages.poolDeck.alt}
+        heroPosition="center 62%"
       >
         <h2>Cool-touch travertine and slip-resistant concrete</h2>
         <p>

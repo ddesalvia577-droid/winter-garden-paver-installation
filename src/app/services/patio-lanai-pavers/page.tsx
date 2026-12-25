@@ -1,6 +1,7 @@
 import { FaqList } from "@/components/FaqList";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const faqs = [
@@ -45,6 +46,9 @@ export default function PatioPage() {
         kicker="Outdoor living"
         title="Patio, courtyard, and lanai paver extensions in Winter Garden, FL"
         intro="West Orange homes are built around outdoor rooms: covered lanais, small courtyards, and rear patios that take the overflow from the kitchen. Pavers let those rooms grow without pouring another permanent slab."
+        heroImage={siteImages.patioLanai.src}
+        heroAlt={siteImages.patioLanai.alt}
+        heroPosition="58% 100%"
       >
         <h2>Where patio pavers earn their keep</h2>
         <p>

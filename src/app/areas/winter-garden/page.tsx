@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,6 +20,9 @@ export default function WinterGardenAreaPage() {
         kicker="34787 · 34777 · 34778"
         title="Paver installation in Winter Garden, FL"
         intro="Winter Garden mixes a historic downtown around Plant Street with lake neighborhoods and newer subdivisions. Paver projects here range from driveway replacements to pool decks and lanai extensions."
+        heroImage={siteImages.heroDowntown.src}
+        heroAlt={siteImages.heroDowntown.alt}
+        heroPosition="50% 42%"
       >
         <h2>Neighborhoods this page is written for</h2>
         <p>

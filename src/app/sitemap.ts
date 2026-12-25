@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/site";
 const paths = [
   "/",
   "/pricing",
+  "/gallery",
   "/about",
   "/contact",
   "/services/driveway-pavers",

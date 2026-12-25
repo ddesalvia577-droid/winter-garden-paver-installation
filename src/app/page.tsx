@@ -1,12 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CostEstimator } from "@/components/CostEstimator";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { ProcessSteps } from "@/components/ProcessSteps";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { QuoteForm } from "@/components/QuoteForm";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { TrustBadges } from "@/components/TrustBadges";
 import { homeFaqs } from "@/lib/faqs";
+import { siteImages } from "@/lib/images";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -20,24 +23,46 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={faqJsonLd(homeFaqs)} />
-      <section className="paver-field" style={{ padding: "2.4rem 0 3rem" }}>
-        <div className="wrap" style={{ display: "grid", gap: "1.5rem", gridTemplateColumns: "minmax(0, 1.15fr) minmax(300px, 0.85fr)" }} id="hero-grid">
-          <div>
-            <p className="kicker">West Orange County · Winter Garden, Oakland, Horizon West, Windermere</p>
-            <h1 style={{ fontSize: "clamp(2.3rem, 5vw, 4.1rem)", lineHeight: 1.05, marginBottom: "0.8rem" }}>
-              Winter Garden FL paver installation, measured at your home.
-            </h1>
-            <p style={{ fontSize: "1.12rem", lineHeight: 1.7, maxWidth: 620 }}>
-              Get matched with a vetted Winter Garden paver pro for driveways, pool decks, patios, and lanais.
-              Free on-site measurements, Florida sandy-soil base prep, and HOA-friendly designs for West Orange County homeowners.
-            </p>
-            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", margin: "1.2rem 0 1.5rem" }}>
-              <a className="btn btn-primary" href="#estimate">Request a free estimate</a>
-              <Link className="btn btn-secondary" href="/pricing">See 2026 paver pricing</Link>
-            </div>
-            <TrustBadges />
+      <section className="hero-photo">
+        <div className="hero-stage">
+          <div className="hero-photo-layer">
+            <Image
+              className="hero-photo-bg"
+              src={siteImages.heroDowntown.src}
+              alt={siteImages.heroDowntown.alt}
+              fill
+              priority
+              sizes="100vw"
+            />
+            <div className="hero-photo-overlay" />
           </div>
-          <QuoteForm heading="Free on-site paver estimate" />
+          <div className="wrap hero-grid" id="hero-grid">
+            <div className="hero-main">
+              <div className="hero-main-copy">
+                <p className="kicker">West Orange County · Winter Garden, Oakland, Horizon West, Windermere</p>
+                <h1 style={{ fontSize: "clamp(2.3rem, 5vw, 4.1rem)", lineHeight: 1.05, marginBottom: "0.8rem" }}>
+                  Winter Garden FL paver installation, measured at your home.
+                </h1>
+                <p className="hero-copy" style={{ fontSize: "1.12rem", lineHeight: 1.7, maxWidth: 620 }}>
+                  Get matched with a vetted Winter Garden paver pro for driveways, pool decks, patios, and lanais.
+                  Free on-site measurements, Florida sandy-soil base prep, and HOA-friendly designs for West Orange County homeowners.
+                </p>
+                <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", margin: "1.2rem 0 1.5rem" }}>
+                  <a className="btn btn-primary" href="#estimate">Request a free estimate</a>
+                  <Link className="btn btn-secondary" href="/pricing">See 2026 paver pricing</Link>
+                </div>
+                <div className="hero-badges-inline">
+                  <TrustBadges />
+                </div>
+              </div>
+            </div>
+            <div className="hero-form">
+              <QuoteForm heading="Free on-site paver estimate" />
+            </div>
+          </div>
+        </div>
+        <div className="wrap hero-badges-below">
+          <TrustBadges />
         </div>
       </section>
 
@@ -50,6 +75,12 @@ export default function HomePage() {
             Each one includes local process notes, planning ranges, and the same estimate form.
           </p>
           <ServiceGrid />
+        </div>
+      </section>
+
+      <section className="section stone-panel">
+        <div className="wrap">
+          <ProjectGallery />
         </div>
       </section>
 
@@ -131,11 +162,6 @@ export default function HomePage() {
           <Link className="btn btn-primary" href="/contact#estimate">Get matched with a local pro</Link>
         </div>
       </section>
-      <style>{`
-        @media (max-width: 900px) {
-          #hero-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,6 +20,9 @@ export default function WindermereAreaPage() {
         kicker="34786 · 34761"
         title="Paver installation in Windermere and Ocoee, FL"
         intro="Windermere and Ocoee sit on the east and south edges of the Winter Garden service area. Lots here range from established neighborhood drives to larger pool-and-lanai yards."
+        heroImage={siteImages.poolDeck.src}
+        heroAlt={siteImages.poolDeck.alt}
+        heroPosition="center 62%"
       >
         <h2>Two nearby cities, one West Orange estimate desk</h2>
         <p>

@@ -21,6 +21,7 @@ export function SiteFooter() {
             <Link href="/services/patio-lanai-pavers">Patio, courtyard & lanai</Link>
             <Link href="/services/paver-sealing-repair">Sealing, re-sanding & repair</Link>
             <Link href="/pricing">2026 cost guide</Link>
+            <Link href="/gallery">Paver project gallery</Link>
           </div>
         </div>
         <div>

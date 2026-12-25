@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
 import { JsonLd } from "@/components/JsonLd";
+import { siteImages } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,6 +20,9 @@ export default function HorizonWestAreaPage() {
         kicker="34787 · Hamlin · Waterleigh · Summerport · Independence"
         title="Paver installation in Horizon West, FL"
         intro="Horizon West is a group of master-planned villages west of Orlando, mostly mailing as Winter Garden 34787. Paver work here is as much about HOA architectural review as it is about the base under the driveway."
+        heroImage={siteImages.patioLanai.src}
+        heroAlt={siteImages.patioLanai.alt}
+        heroPosition="58% 100%"
       >
         <h2>Villages this page covers</h2>
         <p>
