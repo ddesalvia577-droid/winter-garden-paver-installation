@@ -12,8 +12,9 @@
  * Optional public inbox:
  *   email: "estimates@wintergardenpaverinstallation.com",
  *
- * Lead forwarding: set the LEAD_WEBHOOK_URL environment variable on the
- * published app (Apps > App Secrets). Do not hardcode a webhook URL here.
+ * Lead forwarding: set LEAD_WEBHOOK_URL on the published app (Apps > App Secrets).
+ * When the webhook routine requires a bearer token, also set LEAD_WEBHOOK_SECRET.
+ * Do not hardcode a webhook URL or secret here.
  */
 export const siteConfig = {
   name: "Winter Garden Paver Installation",

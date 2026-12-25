@@ -198,6 +198,17 @@ export async function insertLead(data: LeadInput, ipHash: string): Promise<LeadR
   };
 }
 
+export function leadWebhookHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  const secret = process.env.LEAD_WEBHOOK_SECRET?.trim() ?? "";
+  if (secret) {
+    headers.Authorization = `Bearer ${secret}`;
+  }
+  return headers;
+}
+
 export async function forwardLead(lead: LeadRecord): Promise<void> {
   const webhook = process.env.LEAD_WEBHOOK_URL?.trim() ?? "";
   if (!webhook) return;
@@ -206,6 +217,7 @@ export async function forwardLead(lead: LeadRecord): Promise<void> {
   try {
     parsed = new URL(webhook);
   } catch {
+    console.error("Lead webhook URL is invalid; skipping forward.");
     return;
   }
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return;
@@ -214,9 +226,9 @@ export async function forwardLead(lead: LeadRecord): Promise<void> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4000);
   try {
-    await fetch(parsed.toString(), {
+    const response = await fetch(parsed.toString(), {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: leadWebhookHeaders(),
       body: JSON.stringify({
         event: "lead.created",
         reference: lead.reference,
@@ -236,8 +248,12 @@ export async function forwardLead(lead: LeadRecord): Promise<void> {
       signal: controller.signal,
       redirect: "error",
     });
-  } catch {
-    // Persistence already succeeded; webhook delivery is best-effort.
+    if (!response.ok) {
+      console.error(`Lead webhook returned HTTP ${response.status} for ${lead.reference}.`);
+    }
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "unknown error";
+    console.error(`Lead webhook failed for ${lead.reference}: ${reason}`);
   } finally {
     clearTimeout(timer);
   }

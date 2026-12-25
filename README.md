@@ -16,6 +16,7 @@ Edit `src/lib/site.ts`:
 Lead forwarding:
 
 - Set the `LEAD_WEBHOOK_URL` environment variable on the published app (Apps > App Secrets). When set, each stored lead is also POSTed as JSON to that URL.
+- If the webhook routine requires authentication, also set `LEAD_WEBHOOK_SECRET`. The app then sends `Authorization: Bearer <secret>` with the JSON POST. Leave it unset when the webhook does not need a token.
 - Do not put webhook secrets in client code.
 
 The published app stores leads in its Postgres database (`cursor-app.json`). Locally, the same schema runs in PGlite under `.pglite/`.
